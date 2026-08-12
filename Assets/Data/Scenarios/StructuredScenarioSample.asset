@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e12cb77efc9472f4dae7a5db8cfd08d5, type: 3}
+  m_Name: StructuredScenarioSample
+  m_EditorClassIdentifier: 
+  ScenarioId: 1001
+  ScenarioName: Structured Sample
+  Description: Basic structured scenario sample using canonical Devices and Connections.
+  Thumbnail: {fileID: 0}
+  DeviceCount: 4
+  Difficulty: 1
+  Devices:
+  - DeviceId: sc_1
+    DisplayName: SC
+    DeviceType: 1
+  - DeviceId: onu_1
+    DisplayName: ONU
+    DeviceType: 2
+  - DeviceId: router_1
+    DisplayName: Router
+    DeviceType: 3
+  - DeviceId: pc_1
+    DisplayName: PC
+    DeviceType: 4
+  Connections:
+  - DeviceAId: sc_1
+    PortAId: opticalfiber
+    DeviceBId: onu_1
+    PortBId: opticalfiber
+    CableType: 1
+  - DeviceAId: onu_1
+    PortAId: lan1
+    DeviceBId: router_1
+    PortBId: wan
+    CableType: 0
+  - DeviceAId: router_1
+    PortAId: lan1
+    DeviceBId: pc_1
+    PortBId: lan1
+    CableType: 0
+  Constraints:
+  - ConstraintId: learning_goal_basic_ftth
+    ConstraintType: learning_goal
+    Description: Build a basic FTTH path from SC to PC through ONU and Router.
+  - ConstraintId: topology_linear
+    ConstraintType: topology
+    Description: Keep the network as a simple linear path with no branching.
+  AnswerKey: []

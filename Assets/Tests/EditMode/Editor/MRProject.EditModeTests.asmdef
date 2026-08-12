@@ -1,0 +1,14 @@
+{
+    "name": "MRProject.EditModeTests",
+    "references": [
+        "TryAR.Learning",
+        "TryAR.ProblemGeneration",
+        "TryAR.SceneDiagnostics"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ]
+}

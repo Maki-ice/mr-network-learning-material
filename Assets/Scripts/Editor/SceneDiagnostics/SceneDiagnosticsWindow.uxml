@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement class="scene-diagnostics-root">
+        <ui:Label text="Scene Diagnostics" class="title" />
+        <ui:VisualElement class="toolbar">
+            <ui:Button name="run-button" text="Run Diagnostics" />
+            <ui:Button name="baseline-button" text="Capture Baseline" />
+        </ui:VisualElement>
+        <ui:Label name="status-label" text="Ready." class="status" />
+        <ui:Label name="summary-label" text="No report generated." class="summary" />
+        <ui:Label name="json-path-label" text="JSON: -" class="path" />
+        <ui:Label name="markdown-path-label" text="Markdown: -" class="path" />
+        <ui:Label text="Preview" class="section-label" />
+        <ui:TextField name="preview-text" multiline="true" class="preview" />
+    </ui:VisualElement>
+</ui:UXML>

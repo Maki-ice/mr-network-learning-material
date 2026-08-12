@@ -1,0 +1,46 @@
+.scene-diagnostics-root {
+    padding: 12px;
+}
+
+.title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    margin-bottom: 8px;
+}
+
+.toolbar {
+    flex-direction: row;
+    margin-bottom: 8px;
+}
+
+.toolbar Button {
+    margin-right: 6px;
+    min-width: 150px;
+}
+
+.status {
+    margin-top: 4px;
+    margin-bottom: 6px;
+    white-space: normal;
+}
+
+.summary {
+    -unity-font-style: bold;
+    margin-bottom: 4px;
+}
+
+.path {
+    white-space: normal;
+    margin-bottom: 2px;
+}
+
+.section-label {
+    margin-top: 10px;
+    margin-bottom: 4px;
+    -unity-font-style: bold;
+}
+
+.preview {
+    flex-grow: 1;
+    min-height: 220px;
+}

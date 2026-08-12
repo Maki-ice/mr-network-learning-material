@@ -1,0 +1,305 @@
+@startuml MRProject_ClassDiagram
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam packageStyle rectangle
+
+' ===== Network Exercise System =====
+package "ExerciseManage" #LightBlue {
+    class NetworkExerciseManager {
+        +allDevices : List<NetworkDeviceIdentity>
+        +answerKey : List<TargetConnection>
+        +successSound : AudioClip
+        +failureSound : AudioClip
+        +ErrorCount : int
+        --
+        +GetCurrentConnections() : List<CurrentConnection>
+        +OnCheckButtonClicked() : void
+        +OnGenerateUMLButtonClicked() : void
+        -ScanConnections() : List<CurrentConnection>
+        -Validate() : bool
+    }
+
+    class TargetConnection <<nested>> {
+        +device1 : DeviceType
+        +port1 : PortType
+        +device2 : DeviceType
+        +port2 : PortType
+        +cableType : CableType
+    }
+
+    class CurrentConnection <<nested>> {
+        +portA : NetworkPortIdentity
+        +portB : NetworkPortIdentity
+        +cableType : CableType
+    }
+
+    class AIHintManager {
+        -_exerciseManager : NetworkExerciseManager
+        -_diagramExporter : NetworkDiagramExporter
+        -_apiEndpoint : string
+        -_modelName : string
+        -_hintDisplayText : TextMeshProUGUI
+        -_requestHintButton : Button
+        --
+        +OnRequestHint() : void
+        -RequestHintCoroutine() : IEnumerator
+        -BuildUserPrompt() : string
+        -SendLLMRequest() : IEnumerator
+    }
+
+    class NetworkDeviceIdentity {
+        +deviceName : string
+        +deviceType : DeviceType
+        +ports : List<NetworkPortIdentity>
+        --
+        +AutoFindPorts() : void
+    }
+
+    class NetworkPortIdentity {
+        +portType : PortType
+        +linkedSnapZone : SimpleSnapZone
+        +parentDeviceName : string
+        +deviceType : DeviceType
+    }
+
+    class NetworkCableIdentity {
+        +cableId : CableID
+        +cableType : CableType
+        +plugA : GameObject
+        +plugB : GameObject
+    }
+
+    class CableConnectorIdentity {
+        +parentCable : NetworkCableIdentity
+    }
+
+    class InteractionController {
+        -_speechTextUI : TextMeshProUGUI
+        -_appVoiceExperience : AppVoiceExperience
+        --
+        -OnFullTranscription() : void
+        -OnRequestCompleted() : void
+    }
+
+    NetworkExerciseManager *-- TargetConnection : defines
+    NetworkExerciseManager *-- CurrentConnection : defines
+}
+
+' ===== PlantUML System =====
+package "TryAR.PlantUML" #LightGreen {
+    class NetworkDiagramExporter {
+        -_diagramRenderer : PlantUMLRenderer
+        --
+        +ExportToUML() : void
+        +GetPlantUMLCode() : string
+        -GeneratePlantUMLText() : string
+        -SaveToFile() : void
+    }
+
+    class PlantUMLRenderer {
+        +targetDisplay : RawImage
+        --
+        +RenderDiagram() : void
+        -FetchPlantUMLImage() : IEnumerator
+        -EncodeToHex() : string
+    }
+}
+
+' ===== Marker Tracking System =====
+package "MakerTracking" #LightYellow {
+    class ArUcoMarkerTracking {
+        -_dictionaryId : ArUcoDictionary
+        -_markerLength : float
+        -_poseFilterCoefficient : float
+        -_isReady : bool
+        --
+        +Initialize() : void
+        +DetectMarker() : void
+        +EstimatePoseCanonicalMarker() : void
+        +HandleError() : void
+        +Dispose() : void
+    }
+
+    class ChArUcoMarkerTracking {
+        -_dictionaryId : ArUcoDictionary
+        -_markerLength : float
+        -_squareLength : float
+        -_squaresX : int
+        -_squaresY : int
+        --
+        +Initialize() : void
+        +DetectMarker() : void
+        +EstimatePose() : void
+        +HandleError() : void
+        +Dispose() : void
+    }
+
+    class ArUcoTrackingAppCoordinator {
+        -_markerTracking : ArUcoMarkerTracking
+        -_arObjects : Dictionary<int, GameObject>
+        -_cameraTransform : Transform
+        --
+        +ToggleCameraDebugMode() : void
+        +DisableCameraDebugMode() : void
+    }
+
+    class ChArUcoTrackingAppCoordinator {
+        -_markerTracking : ChArUcoMarkerTracking
+        -_arObject : GameObject
+    }
+
+    class ArUcoObjectControl {
+        -_hasInitialized : bool
+        -_isTouching : bool
+        -_touchCount : int
+        --
+        +CanUpdatePosition : bool
+        +MarkAsInitialized() : void
+        +UnlockTracking() : void
+        +ResetInitialization() : void
+    }
+}
+
+' ===== Rendering System =====
+package "TryAR.Rendering" #LightPink {
+    class BezierCurveUtility <<static>> {
+        +{static} CalculateQuadraticBezierPoint() : Vector3
+        +{static} GenerateBezierPoints() : Vector3[]
+        +{static} CalculateControlPoint() : Vector3
+    }
+
+    class CableRenderer {
+        +startPoint : Transform
+        +endPoint : Transform
+        +segments : int
+        +slackHeight : float
+        -_lineRenderer : LineRenderer
+        --
+        -DrawCurve() : void
+    }
+
+    class TubeCableRenderer {
+        +startPoint : Transform
+        +endPoint : Transform
+        +segments : int
+        +crossSegments : int
+        +cableRadius : float
+        +slackHeight : float
+        -updateThreshold : float
+        --
+        -HasEndpointMoved() : bool
+        -GenerateTubeMesh() : void
+    }
+}
+
+' ===== Snap System =====
+package "TryAR.Snap" #LightCoral {
+    class SimpleSnapZone {
+        +snapConfigs : List<SnapConfig>
+        +snapDuration : float
+        +snapSound : AudioClip
+        +CurrentGrabbable : Grabbable
+        --
+        -OnTriggerEnter() : void
+        -OnTriggerExit() : void
+        -SnapObject() : IEnumerator
+    }
+
+    class SnapConfig <<nested>> {
+        +allowedTypes : List<EquipmentType>
+        +ghostPrefab : GameObject
+    }
+
+    class SnapObjectType {
+        +objectType : EquipmentType
+    }
+
+    enum EquipmentType {
+        None
+        Router
+        Switch
+        PC
+        Cable
+        Server
+        OpticalFiber
+        LAN
+        ONU
+        SC
+    }
+
+    SimpleSnapZone *-- SnapConfig : defines
+}
+
+' ===== Utility Classes =====
+package "Utility" #LightGray {
+    class Reset {
+        +OnClicked() : void
+    }
+
+    class GlobalGrabManager {
+        -_canGrabAll : bool
+        -_enableKeyboardShortcut : bool
+        -_allGrabInteractables : List<HandGrabInteractable>
+        --
+        +RegisterInteractable() : void
+    }
+}
+
+' ===== Enumerations =====
+package "NetworkDefinitions" #White {
+    enum CableType {
+        LAN
+        OpticalFiber
+    }
+
+    enum CableID {
+        Cable1
+        Cable2
+        Cable3
+    }
+
+    enum DeviceType {
+        PC
+        Router
+        Switch
+        Server
+        ONU
+        SC
+    }
+
+    enum PortType {
+        LAN1
+        LAN2
+        WAN
+        Optical
+    }
+}
+
+' ===== Relationships =====
+NetworkExerciseManager "1" --> "*" NetworkDeviceIdentity : manages
+NetworkExerciseManager --> NetworkDiagramExporter : uses
+NetworkDeviceIdentity "1" --> "*" NetworkPortIdentity : contains
+NetworkPortIdentity --> SimpleSnapZone : links to
+NetworkCableIdentity "1" --> "2" CableConnectorIdentity : has
+
+AIHintManager --> NetworkExerciseManager : uses
+AIHintManager --> NetworkDiagramExporter : uses
+NetworkDiagramExporter --> PlantUMLRenderer : renders with
+
+ArUcoTrackingAppCoordinator --> ArUcoMarkerTracking : uses
+ChArUcoTrackingAppCoordinator --> ChArUcoMarkerTracking : uses
+ArUcoMarkerTracking ..> ArUcoObjectControl : controls
+
+CableRenderer ..> BezierCurveUtility : uses
+TubeCableRenderer ..> BezierCurveUtility : uses
+
+SimpleSnapZone --> SnapObjectType : validates
+SnapObjectType --> EquipmentType : has type
+
+NetworkDeviceIdentity --> DeviceType : typed by
+NetworkPortIdentity --> PortType : typed by
+NetworkCableIdentity --> CableType : typed by
+NetworkCableIdentity --> CableID : identified by
+
+@enduml

@@ -1,0 +1,9 @@
+{
+    "name": "TryAR.ProblemGeneration",
+    "references": [
+        "TryAR.Learning"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "autoReferenced": true
+}

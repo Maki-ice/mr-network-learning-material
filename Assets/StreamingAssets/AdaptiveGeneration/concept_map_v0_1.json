@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "1.0",
+  "mapId": "home_network_v0_1",
+  "displayName": "家庭内ネットワーク構築",
+  "description": "光コンセント（SC）からPCまでの家庭内ネットワーク構築課題の概念マップ v0.1。ExerciseScene4 の演習範囲に限定。",
+  "concepts": [
+    {
+      "conceptId": "device.sc_role",
+      "label": "光コンセントの役割",
+      "description": "光コンセント（SC）は、家の外から来る光回線の入口。ここからネットワークが始まる。",
+      "category": "device",
+      "observable": false,
+      "relatedErrorTypes": []
+    },
+    {
+      "conceptId": "device.onu_role",
+      "label": "ONUの役割",
+      "description": "ONU（光回線の信号を変換する機器）は、光の信号をパソコンなどが使えるデジタル信号に変換する。",
+      "category": "device",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_cable_type"]
+    },
+    {
+      "conceptId": "device.router_role",
+      "label": "ルーターの役割",
+      "description": "ルーター（ネットワーク同士をつなぐ機器）は、家の中の機器をまとめてインターネットにつなぐ。",
+      "category": "device",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_router_port"]
+    },
+    {
+      "conceptId": "device.pc_role",
+      "label": "PCの役割",
+      "description": "PC（パソコン）は、ネットワークを使う側の機器。ルーターにつないでインターネットを利用する。",
+      "category": "device",
+      "observable": false,
+      "relatedErrorTypes": []
+    },
+    {
+      "conceptId": "cable.optical_role",
+      "label": "光ファイバーの役割",
+      "description": "光ファイバーは光の信号を運ぶ専用ケーブル。光コンセントとONUの間で使う。",
+      "category": "cable",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_cable_type"]
+    },
+    {
+      "conceptId": "cable.lan_role",
+      "label": "LANケーブルの役割",
+      "description": "LANケーブルはデジタル信号を運ぶケーブル。ONUとルーター、ルーターとPCの間で使う。",
+      "category": "cable",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_cable_type"]
+    },
+    {
+      "conceptId": "port.onu_optical",
+      "label": "ONUの光ポート",
+      "description": "ONUの光ファイバー用の差し込み口。光コンセントからのケーブルをここにつなぐ。",
+      "category": "port",
+      "observable": false,
+      "relatedErrorTypes": []
+    },
+    {
+      "conceptId": "port.onu_uni",
+      "label": "ONUのUNIポート",
+      "description": "ONUの出力側の差し込み口（UNI）。変換したデジタル信号をここからルーターへ送る。",
+      "category": "port",
+      "observable": false,
+      "relatedErrorTypes": []
+    },
+    {
+      "conceptId": "port.router_wan",
+      "label": "ルーターWANポート",
+      "description": "ルーターの外側（インターネット側）の差し込み口。ONUからのケーブルをここにつなぐ。",
+      "category": "port",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_router_port"]
+    },
+    {
+      "conceptId": "port.router_lan",
+      "label": "ルーターLANポート",
+      "description": "ルーターの内側（家の中側）の差し込み口。PCなど家の中の機器をここにつなぐ。",
+      "category": "port",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_router_port"]
+    },
+    {
+      "conceptId": "connection.sc_onu",
+      "label": "光コンセントとONUの接続",
+      "description": "光コンセント（SC）とONUを光ファイバーでつなぐ。家にネットワークを引き込む最初の接続。",
+      "category": "connection",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_device_pair", "missing_connection"]
+    },
+    {
+      "conceptId": "connection.onu_router",
+      "label": "ONUとルーターの接続",
+      "description": "ONUのUNIポートとルーターのWANポートをLANケーブルでつなぐ。",
+      "category": "connection",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_device_pair", "missing_connection"]
+    },
+    {
+      "conceptId": "connection.router_pc",
+      "label": "ルーターとPCの接続",
+      "description": "ルーターのLANポートとPCをLANケーブルでつなぐ。これでPCがインターネットにつながる。",
+      "category": "connection",
+      "observable": true,
+      "relatedErrorTypes": ["wrong_device_pair", "missing_connection"]
+    },
+    {
+      "conceptId": "topology.basic_home_network",
+      "label": "家庭内ネットワーク全体構成",
+      "description": "光コンセント→ONU→ルーター→PCの順につながる全体の形。余分な接続や足りない接続がない状態。",
+      "category": "topology",
+      "observable": true,
+      "relatedErrorTypes": ["extra_connection", "partial_connection", "missing_connection"]
+    }
+  ],
+  "prerequisites": [
+    { "from": "device.sc_role", "to": "connection.sc_onu" },
+    { "from": "cable.optical_role", "to": "connection.sc_onu" },
+    { "from": "port.onu_optical", "to": "connection.sc_onu" },
+    { "from": "device.onu_role", "to": "connection.onu_router" },
+    { "from": "port.onu_uni", "to": "connection.onu_router" },
+    { "from": "port.router_wan", "to": "connection.onu_router" },
+    { "from": "cable.lan_role", "to": "connection.onu_router" },
+    { "from": "device.router_role", "to": "port.router_wan" },
+    { "from": "device.router_role", "to": "port.router_lan" },
+    { "from": "port.router_lan", "to": "connection.router_pc" },
+    { "from": "cable.lan_role", "to": "connection.router_pc" },
+    { "from": "device.pc_role", "to": "connection.router_pc" },
+    { "from": "connection.sc_onu", "to": "topology.basic_home_network" },
+    { "from": "connection.onu_router", "to": "topology.basic_home_network" },
+    { "from": "connection.router_pc", "to": "topology.basic_home_network" }
+  ]
+}

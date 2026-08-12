@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.cs text diff=csharp
+*.md text
+*.json text
+*.yml text
+*.yaml text
+*.unity text
+*.prefab text
+*.asset text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
